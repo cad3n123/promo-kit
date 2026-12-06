@@ -83,15 +83,15 @@ export const PROMO_CSS = `
 .pk-image img{display:block;max-width:100%;height:auto}
 
 .pk-drawn{color:var(--pk-fg);text-decoration:none;container-type:inline-size;align-items:center;gap:16px;padding:0 18px 0 22px;background:var(--pk-bg);transition:transform .2s ease}
-.pk-drawn::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--pk-accent) 50%,transparent);border-radius:6px;pointer-events:none}
+.pk-drawn::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--pk-fg) 22%,transparent);border-radius:6px;pointer-events:none}
 a.pk-drawn:hover{transform:translateY(-1px)}
 a.pk-drawn:focus-visible{outline:3px solid var(--pk-accent);outline-offset:2px}
 
 .pk-body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;text-align:left}
-.pk-kicker{display:flex;align-items:center;gap:8px;min-width:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pk-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .pk-logo{flex:none;width:16px;height:16px;border-radius:4px;object-fit:cover}
-.pk-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75}
-.pk-badge{flex:none;padding:1px 6px;border:1px solid var(--pk-accent);border-radius:3px;color:var(--pk-accent);font-size:9.5px;letter-spacing:.12em}
+.pk-name{min-width:0;opacity:.75}
+.pk-badge{flex:none;padding:1px 6px;border:1px solid color-mix(in srgb,var(--pk-fg) 45%,transparent);border-radius:3px;font-size:9.5px;letter-spacing:.12em}
 .pk-headline{font-size:21px;font-weight:700;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
 .pk-headline em{font-style:italic;color:var(--pk-accent)}
 .pk-description{margin-top:4px;font-size:13.5px;line-height:1.45;opacity:.8}
@@ -107,7 +107,7 @@ a.pk-drawn:hover .pk-arrow{transform:translateX(3px)}
 .pk-font-poster .pk-headline{font-family:Impact,"Haettenschweiler","Arial Narrow Bold","Franklin Gothic Bold","Arial Black",sans-serif;font-weight:900;font-synthesis:none;text-transform:uppercase;letter-spacing:.005em;line-height:1.02}
 .pk-font-poster .pk-headline em{font-style:normal}
 
-.pk-banner{width:728px;height:90px}
+.pk-banner{width:728px;min-height:90px;padding-top:12px;padding-bottom:12px}
 .pk-mobile-banner{width:320px;height:50px;gap:10px;padding:0 8px 0 14px;border-radius:8px}
 .pk-mobile-banner::before{inset:3px;border-radius:5px}
 .pk-mobile-banner .pk-kicker{display:none}
@@ -116,8 +116,7 @@ a.pk-drawn:hover .pk-arrow{transform:translateX(3px)}
 .pk-mobile-banner .pk-cta-words{display:none}
 .pk-square{width:300px;height:250px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:24px}
 .pk-square .pk-body{flex:none;width:100%;gap:10px}
-.pk-square .pk-kicker,.pk-card .pk-kicker{flex-wrap:wrap;row-gap:6px}
-.pk-square .pk-name,.pk-card .pk-name{white-space:normal}
+.pk-square .pk-kicker,.pk-card .pk-kicker{row-gap:6px}
 .pk-square .pk-headline{font-size:24px}
 .pk-square.pk-font-poster .pk-headline{font-size:25px}
 .pk-icon{width:128px;height:128px;justify-content:center;padding:0}

@@ -55,7 +55,7 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
 | `badge` | | a small label by the name, up to 18 characters ("Holiday prep", "New") |
 | `font` | | the headline's look: `serif` (default), `sans`, `rounded`, `mono` or `poster` (tall capitals). All are system fonts, so nothing extra loads. |
 | `logo` | | square picture (https), shown small by the name, and as the whole `icon` |
-| `colors` | | `background`, `text`, `accent` (button, badge, starred words) as `#hex` |
+| `colors` | | `background`, `text` (also the thin frame and the badge, faded), `accent` (the button and starred words) as `#hex`. Keep the accent to a word or two for a site that uses its accent sparingly. |
 | `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words and colors. |
 | `weight` | | how often it's picked compared with the others (default 1, 0 pauses it) |
 | `seasons` | | times of year with their own ad (see below) |
@@ -97,8 +97,8 @@ sites, along with `raw.githubusercontent.com` for this list.
 <promo-slot format="banner" spot="footer"></promo-slot>
 ```
 
-`banner` is the best choice for a strip across the page: it's 728 wide on a desktop and
-shrinks to fit a phone. `mobile-banner` is a fixed 320×50.
+`banner` is the best choice for a strip across the page: it's 728×90 on a desktop and
+shrinks to fit a phone (getting a little taller if the name and badge need two lines). `mobile-banner` is a fixed 320×50.
 
 Works in plain HTML, WordPress, PHP, React, Vue, Svelte, anything that outputs HTML. It never
 shows the site it's on.
