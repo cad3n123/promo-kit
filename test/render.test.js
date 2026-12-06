@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { promoHtml, promoLink } from "../src/index.js";
+import { promoHtml, promoLink, emphasize, plainText } from "../src/index.js";
 
 const promo = {
   version: 1,
@@ -36,5 +36,17 @@ test("uses the site's picture when it has one, draws one when it doesn't", () =>
 test("card and text", () => {
   assert.match(promoHtml(promo), /pk-card/);
   assert.match(promoHtml(promo), /Take a look/);
-  assert.match(promoHtml(promo, { format: "text" }), /^<span class="pk pk-text">From the same maker: <a href=/);
+  assert.match(promoHtml(promo, { format: "text" }), /^<span class="pk pk-text">From the same maker: <a href=.*<\/a> · /);
+});
+
+test("*stars* become emphasis, and stay escaped", () => {
+  assert.equal(emphasize("Make *your* list"), "Make <em>your</em> list");
+  assert.equal(emphasize("*<b>* & co"), "<em>&lt;b&gt;</em> &amp; co");
+  assert.equal(plainText("Make *your* list"), "Make your list");
+  const html = promoHtml({ ...promo, tagline: "Hi *there*", badge: "New", art: "🎁", font: "poster" }, { format: "square" });
+  assert.ok(html.includes("<em>there</em>"));
+  assert.match(html, /pk-font-poster/);
+  assert.match(html, /🎁/);
+  assert.match(html, /New/);
+  assert.match(html, /aria-label="Tom &amp; &lt;Jerry&gt;: Hi there"/);
 });

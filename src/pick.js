@@ -1,5 +1,6 @@
 // Which promo to show: never the site you're on, weighted by each promo's
-// "weight" (default 1) and boosted while one of its "seasons" is on.
+// "weight" (default 1) times its current season's, and dressed in that
+// season's words and colors.
 
 /** "MM-DD" for a date, in UTC. */
 const monthDay = (d) => d.toISOString().slice(5, 10);
@@ -9,12 +10,32 @@ export function inSeason(day, season) {
   return season.from <= season.to ? day >= season.from && day <= season.to : day >= season.from || day <= season.to;
 }
 
-/** How likely a promo is to be picked right now. */
-export function weightOf(promo, now = new Date()) {
-  const base = promo.weight ?? 1;
+/** The season on now, if any (the first that matches). */
+export function seasonOf(promo, now = new Date()) {
   const day = monthDay(now);
-  const season = (promo.seasons ?? []).find((s) => inSeason(day, s));
-  return season ? base * (season.weight ?? 3) : base;
+  return (promo.seasons ?? []).find((s) => inSeason(day, s)) ?? null;
+}
+
+/** How likely a promo is to be picked right now: its weight × the season's (default 1). */
+export function weightOf(promo, now = new Date()) {
+  return (promo.weight ?? 1) * (seasonOf(promo, now)?.weight ?? 1);
+}
+
+/**
+ * The promo as it should look today: the season's words, colors and pictures
+ * on top of the usual ones. Colors and images merge, so a season can change
+ * just one of them.
+ */
+export function promoFor(promo, now = new Date()) {
+  const season = seasonOf(promo, now);
+  if (!season) return promo;
+  const { from, to, weight, ...look } = season;
+  return {
+    ...promo,
+    ...look,
+    colors: { ...promo.colors, ...look.colors },
+    images: { ...promo.images, ...look.images },
+  };
 }
 
 const hostOf = (url) => {
@@ -43,9 +64,9 @@ export function pickPromo(promos, { exclude = "", now = new Date(), random = Mat
   let at = random() * total;
   for (const o of options) {
     at -= o.w;
-    if (at < 0) return o.p;
+    if (at < 0) return promoFor(o.p, now);
   }
-  return options[options.length - 1].p;
+  return promoFor(options[options.length - 1].p, now);
 }
 
 /** A repeatable random(), e.g. seeded with today's date and the page path. */

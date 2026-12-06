@@ -4,52 +4,228 @@
   "title": "promo.json (promo-kit, version 1)",
   "description": "What a site says about itself so your other sites can advertise it. The rules that count are in src/validate.js; this file says the same for editors.",
   "type": "object",
-  "required": ["version", "name", "url", "tagline"],
+  "required": [
+    "version",
+    "name",
+    "url",
+    "tagline"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "const": 1 },
-    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
-    "url": { "type": "string", "pattern": "^https://\\S+$" },
-    "tagline": { "type": "string", "minLength": 1, "maxLength": 80 },
-    "description": { "type": "string", "minLength": 1, "maxLength": 200 },
-    "cta": { "type": "string", "minLength": 1, "maxLength": 24 },
-    "logo": { "type": "string", "pattern": "^https://\\S+$" },
-    "weight": { "type": "number", "minimum": 0, "maximum": 100 },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "One line. *Stars* around words show them in the accent style."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "cta": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+    },
+    "badge": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "description": "A small label by the name, like \"Holiday prep\"."
+    },
+    "art": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8,
+      "description": "An emoji (or two) drawn big as the ad's art."
+    },
+    "font": {
+      "enum": [
+        "serif",
+        "sans",
+        "rounded",
+        "mono",
+        "poster"
+      ],
+      "description": "The headline's look. Default serif."
+    },
     "colors": {
       "type": "object",
       "properties": {
-        "background": { "$ref": "#/$defs/color" },
-        "text": { "$ref": "#/$defs/color" },
-        "accent": { "$ref": "#/$defs/color" }
+        "background": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        }
       }
     },
     "images": {
       "type": "object",
-      "propertyNames": { "enum": ["banner", "mobile-banner", "square", "icon"] },
+      "propertyNames": {
+        "enum": [
+          "banner",
+          "mobile-banner",
+          "square",
+          "icon"
+        ]
+      },
       "additionalProperties": {
         "type": "object",
-        "required": ["src"],
+        "required": [
+          "src"
+        ],
         "properties": {
-          "src": { "type": "string", "pattern": "^https://\\S+$" },
-          "alt": { "type": "string" }
+          "src": {
+            "type": "string",
+            "pattern": "^https://\\S+$"
+          },
+          "alt": {
+            "type": "string"
+          }
         }
       }
+    },
+    "logo": {
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
     },
     "seasons": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["from", "to"],
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "description": "A time of year with its own look or weight. The first that matches today is used.",
         "properties": {
-          "from": { "$ref": "#/$defs/day" },
-          "to": { "$ref": "#/$defs/day" },
-          "weight": { "type": "number", "minimum": 0, "maximum": 100 }
+          "from": {
+            "$ref": "#/$defs/day"
+          },
+          "to": {
+            "$ref": "#/$defs/day"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Picked weight × this as often. Default 1."
+          },
+          "tagline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "One line. *Stars* around words show them in the accent style."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cta": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "badge": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18,
+            "description": "A small label by the name, like \"Holiday prep\"."
+          },
+          "art": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "description": "An emoji (or two) drawn big as the ad's art."
+          },
+          "font": {
+            "enum": [
+              "serif",
+              "sans",
+              "rounded",
+              "mono",
+              "poster"
+            ],
+            "description": "The headline's look. Default serif."
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "$ref": "#/$defs/color"
+              },
+              "text": {
+                "$ref": "#/$defs/color"
+              },
+              "accent": {
+                "$ref": "#/$defs/color"
+              }
+            }
+          },
+          "images": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "banner",
+                "mobile-banner",
+                "square",
+                "icon"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "src"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^https://\\S+$"
+                },
+                "alt": {
+                  "type": "string"
+                }
+              }
+            }
+          }
         }
       }
     }
   },
   "$defs": {
-    "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
-    "day": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" }
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    }
   }
 }

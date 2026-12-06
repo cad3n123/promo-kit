@@ -19,7 +19,7 @@ site C ── /promo.json ─┘
 ## 1. Give a site a promo.json
 
 Serve this at any address, usually `https://yoursite.com/promo.json`
-([full example](examples/promo.json)):
+([full example](examples/promo.json), [another](examples/beatles.json)):
 
 ```json
 {
@@ -27,12 +27,22 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
   "version": 1,
   "name": "Wish Bish",
   "url": "https://thewishbish.com",
-  "tagline": "Family wish lists, no spoiled surprises",
-  "description": "Share wish lists with your family, claim gifts quietly, and nobody sees what's coming for them.",
+  "tagline": "Family wish lists, *no spoiled surprises*",
   "cta": "Make your list",
-  "logo": "https://thewishbish.com/icon-192.png",
+  "art": "🎁",
+  "font": "serif",
   "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
-  "seasons": [{ "from": "11-01", "to": "12-24", "weight": 5 }]
+  "seasons": [
+    {
+      "from": "11-01",
+      "to": "01-01",
+      "weight": 5,
+      "badge": "Holiday prep",
+      "tagline": "Get ready for the holidays: *everyone's wish list* in one place",
+      "art": "🎄",
+      "colors": { "background": "#8f2a26" }
+    }
+  ]
 }
 ```
 
@@ -41,14 +51,24 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
 | `version` | required | `1` |
 | `name` | required | up to 40 characters |
 | `url` | required | where the ad goes (https) |
-| `tagline` | required | one line, up to 80 characters |
+| `tagline` | required | the headline, one line, up to 80 characters. Put `*stars*` around a few words to show them in the accent color and italics. |
 | `description` | | up to 200 characters, shown on cards |
 | `cta` | | the button, up to 24 characters (default "Take a look") |
-| `logo` | | square picture (https), shown at 40×40 |
-| `colors` | | `background`, `text`, `accent` (button) as `#hex` |
-| `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words and colors. |
+| `badge` | | a small label by the name, up to 18 characters ("Holiday prep", "New") |
+| `art` | | an emoji (or two) drawn big and tilted as the ad's picture. Without it the logo is used. |
+| `font` | | the headline's look: `serif` (default), `sans`, `rounded`, `mono` or `poster` (tall capitals). All are system fonts, so nothing extra loads. |
+| `logo` | | square picture (https), shown small by the name |
+| `colors` | | `background`, `text`, `accent` (button, badge, starred words) as `#hex` |
+| `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words, colors and art. |
 | `weight` | | how often it's picked compared with the others (default 1, 0 pauses it) |
-| `seasons` | | times of year it's picked more: `{ "from": "MM-DD", "to": "MM-DD", "weight": 3 }`, can wrap the new year |
+| `seasons` | | times of year with their own ad (see below) |
+
+**Seasons.** Each is `{ "from": "MM-DD", "to": "MM-DD", … }` and can wrap the new year
+(`"11-01"` to `"01-01"` is November through New Year's Day, both days included). While one is
+on, any of `tagline`, `description`, `cta`, `badge`, `art`, `font`, `colors` and `images` it
+sets replace the usual ones (`colors` and `images` merge, so a season can change just the
+background). Its `weight` (default 1) multiplies the usual one, so `5` shows it five times as
+often during that season. The first season that matches the day is used; dates are in UTC.
 
 Two things the file needs:
 
@@ -80,6 +100,9 @@ sites, along with `raw.githubusercontent.com` for this list.
 <promo-slot format="banner" spot="footer"></promo-slot>
 ```
 
+`banner` is the best choice for a strip across the page: it's 728 wide on a desktop and
+shrinks to fit a phone. `mobile-banner` is a fixed 320×50.
+
 Works in plain HTML, WordPress, PHP, React, Vue, Svelte, anything that outputs HTML. It never
 shows the site it's on.
 
@@ -90,6 +113,7 @@ shows the site it's on.
 | `from` | your site's name for the tags (default: the page's hostname) |
 | `sites` | `promo.json` addresses to use instead of `sites.json`, separated by spaces |
 | `registry` | a different list instead of this repo's `sites.json` |
+| `date` | pretend it's this day (`2026-12-01`) to preview a season |
 
 ### From the server (JavaScript: Node, Deno, Bun, edge functions)
 
@@ -111,18 +135,22 @@ const html = promo ? promoHtml(promo, { format: "card", from: "yoursite.com", sp
 For server and browser to agree on the pick (React hydration), pass the same seeded random to
 both: `pickPromo(promos, { exclude, random: seededRandom(todayAndPath) })`.
 
-Your own components instead of `promoHtml`: `pickPromo` returns the plain promo object, so
-render its `name`, `tagline`, `logo`, `colors` and `images` however you like. Use
-`promoLink(promo, { from, format, spot })` for the tagged link.
+Your own components instead of `promoHtml`: `pickPromo` returns the plain promo object with
+today's season already applied (`promoFor(promo)` does the same for one you picked yourself),
+so render its fields however you like. `emphasize(tagline)` gives escaped HTML with the starred
+words in `<em>`, `plainText(tagline)` drops the stars, and `promoLink(promo, { from, format,
+spot })` makes the tagged link.
 
 ## 3. Restyle it
 
-Everything is ordinary markup in your page with `pk-` classes (`pk-card`, `pk-banner`,
-`pk-name`, `pk-tagline`, `pk-cta`, …), and the default styles go first in `<head>`, so your
-CSS wins. Colors come from each promo's `colors` through `--pk-bg`, `--pk-fg` and `--pk-accent`.
+Everything is ordinary markup in your page with `pk-` classes: the format (`pk-card`,
+`pk-banner`, …), `pk-font-serif` and the like, and inside, `pk-art`, `pk-kicker` (logo, `pk-name`,
+`pk-badge`), `pk-headline`, `pk-description` and `pk-cta`. The default styles go first in
+`<head>`, so your CSS wins. Colors come from each promo's `colors` through `--pk-bg`, `--pk-fg`
+and `--pk-accent`.
 
-[`examples/demo.html`](examples/demo.html) shows every format: run `npx serve .` here and open
-`/examples/demo.html`.
+[`examples/demo.html`](examples/demo.html) shows every format, the usual look and the holiday
+one, on light and dark pages: run `npx serve .` here and open `/examples/demo.html`.
 
 ## Seeing what works
 

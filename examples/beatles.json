@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cad3n123/promo-kit/main/schema/promo.schema.json",
+  "version": 1,
+  "name": "The Beatles Leaderboard",
+  "url": "https://www.beatlesleaderboard.com",
+  "tagline": "Rank every Beatles song. *Settle the argument.*",
+  "description": "Sort all 213 Beatles songs into tiers from S to F, compare with friends, and see the global consensus.",
+  "cta": "Rank the songs",
+  "logo": "https://www.beatlesleaderboard.com/icon.png",
+  "art": "🎸",
+  "font": "poster",
+  "colors": { "background": "#0b0b10", "text": "#ffffff", "accent": "#fcd34d" },
+  "seasons": [
+    {
+      "from": "11-15",
+      "to": "01-01",
+      "badge": "Holiday debate",
+      "tagline": "Settle it at the holiday table: *which Beatles song is best?*",
+      "art": "🎄"
+    }
+  ]
+}

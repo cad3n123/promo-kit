@@ -11,10 +11,46 @@ export const SIZES = {
 
 export const REQUIRED = ["version", "name", "url", "tagline"];
 
+/** Looks for the headline (system fonts, so they work on every site). */
+export const FONTS = ["serif", "sans", "rounded", "mono", "poster"];
+
+/** What a season can change: everything that's about the words and the look. */
+export const SEASONAL = ["tagline", "description", "cta", "badge", "art", "font", "colors", "images"];
+
+/** Longest allowed text for each field. */
+export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24, badge: 18, art: 8 };
+
 const isHttps = (v) => typeof v === "string" && /^https:\/\/[^\s]+$/.test(v);
 const isColor = (v) => typeof v === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
 const isDay = (v) => typeof v === "string" && /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v);
 const isText = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
+const isWeight = (v) => typeof v === "number" && v >= 0 && v <= 100;
+
+/** Problems with the fields a season can also set, at `at` ("" or "seasons[0]."). */
+function lookProblems(p, at) {
+  const out = [];
+  for (const key of ["tagline", "description", "cta", "badge", "art"]) {
+    if (key in p && !isText(p[key], LIMITS[key])) out.push(`"${at}${key}" must be 1 to ${LIMITS[key]} characters.`);
+  }
+  if ("font" in p && !FONTS.includes(p.font)) out.push(`"${at}font" must be one of ${FONTS.join(", ")}.`);
+  if ("colors" in p) {
+    const c = p.colors;
+    if (!c || typeof c !== "object") out.push(`"${at}colors" must be an object.`);
+    else for (const k of ["background", "text", "accent"]) {
+      if (k in c && !isColor(c[k])) out.push(`"${at}colors.${k}" must be a hex color like #1d4b3a.`);
+    }
+  }
+  if ("images" in p) {
+    const imgs = p.images;
+    if (!imgs || typeof imgs !== "object") out.push(`"${at}images" must be an object.`);
+    else for (const [size, img] of Object.entries(imgs)) {
+      if (!(size in SIZES)) out.push(`"${at}images.${size}" isn't a size (use ${Object.keys(SIZES).join(", ")}).`);
+      else if (!img || typeof img !== "object" || !isHttps(img.src)) out.push(`"${at}images.${size}.src" must be an https:// address.`);
+      else if ("alt" in img && typeof img.alt !== "string") out.push(`"${at}images.${size}.alt" must be text.`);
+    }
+  }
+  return out;
+}
 
 /**
  * Problems with a promo file, as sentences. An empty list means it's fine.
@@ -26,38 +62,22 @@ export function promoProblems(p) {
   if (!p || typeof p !== "object" || Array.isArray(p)) return ["It must be a JSON object."];
   for (const key of REQUIRED) if (!(key in p)) out.push(`"${key}" is missing.`);
   if ("version" in p && p.version !== 1) out.push(`"version" must be 1.`);
-  if ("name" in p && !isText(p.name, 40)) out.push(`"name" must be 1 to 40 characters.`);
+  if ("name" in p && !isText(p.name, LIMITS.name)) out.push(`"name" must be 1 to ${LIMITS.name} characters.`);
   if ("url" in p && !isHttps(p.url)) out.push(`"url" must be an https:// address.`);
-  if ("tagline" in p && !isText(p.tagline, 80)) out.push(`"tagline" must be 1 to 80 characters.`);
-  if ("description" in p && !isText(p.description, 200)) out.push(`"description" must be 1 to 200 characters.`);
-  if ("cta" in p && !isText(p.cta, 24)) out.push(`"cta" must be 1 to 24 characters.`);
   if ("logo" in p && !isHttps(p.logo)) out.push(`"logo" must be an https:// address.`);
-  if ("weight" in p && !(typeof p.weight === "number" && p.weight >= 0 && p.weight <= 100)) {
-    out.push(`"weight" must be a number from 0 to 100.`);
-  }
-  if ("colors" in p) {
-    const c = p.colors;
-    if (!c || typeof c !== "object") out.push(`"colors" must be an object.`);
-    else for (const k of ["background", "text", "accent"]) {
-      if (k in c && !isColor(c[k])) out.push(`"colors.${k}" must be a hex color like #1d4b3a.`);
-    }
-  }
-  if ("images" in p) {
-    const imgs = p.images;
-    if (!imgs || typeof imgs !== "object") out.push(`"images" must be an object.`);
-    else for (const [size, img] of Object.entries(imgs)) {
-      if (!(size in SIZES)) out.push(`"images.${size}" isn't a size (use ${Object.keys(SIZES).join(", ")}).`);
-      else if (!img || typeof img !== "object" || !isHttps(img.src)) out.push(`"images.${size}.src" must be an https:// address.`);
-      else if ("alt" in img && typeof img.alt !== "string") out.push(`"images.${size}.alt" must be text.`);
-    }
-  }
+  if ("weight" in p && !isWeight(p.weight)) out.push(`"weight" must be a number from 0 to 100.`);
+  out.push(...lookProblems(p, ""));
   if ("seasons" in p) {
     if (!Array.isArray(p.seasons)) out.push(`"seasons" must be a list.`);
     else p.seasons.forEach((s, i) => {
-      if (!s || !isDay(s.from) || !isDay(s.to)) out.push(`"seasons[${i}]" needs "from" and "to" like "11-01".`);
-      else if ("weight" in s && !(typeof s.weight === "number" && s.weight >= 0 && s.weight <= 100)) {
-        out.push(`"seasons[${i}].weight" must be a number from 0 to 100.`);
+      const at = `seasons[${i}].`;
+      if (!s || typeof s !== "object") return out.push(`"seasons[${i}]" must be an object.`);
+      if (!isDay(s.from) || !isDay(s.to)) out.push(`"seasons[${i}]" needs "from" and "to" like "11-01".`);
+      if ("weight" in s && !isWeight(s.weight)) out.push(`"${at}weight" must be a number from 0 to 100.`);
+      for (const key of Object.keys(s)) {
+        if (!["from", "to", "weight", ...SEASONAL].includes(key)) out.push(`"${at}${key}" can't change with the season.`);
       }
+      out.push(...lookProblems(s, at));
     });
   }
   return out;

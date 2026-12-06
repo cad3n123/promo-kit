@@ -11,8 +11,12 @@ documentation; read it first.
   timeout; anything wrong means no ad. Changes to `promo.json` only add optional fields;
   anything breaking is `"version": 2`, handled alongside 1.
 - `src/validate.js` has the real rules for `promo.json`; `schema/promo.schema.json` must say the
-  same (`test/schema.test.js` checks the main parts). Everything people type is escaped
-  (`escapeHtml`).
+  same (`test/schema.test.js` checks the main parts, including that `SEASONAL` lists what a season
+  can change). Everything people type is escaped (`escapeHtml`, or `emphasize` for the tagline,
+  which escapes first and then turns `*stars*` into `<em>`).
+- **Looks:** ads are drawn with CSS only (gradients, the art emoji, system fonts), so they
+  load nothing extra. They have to read well on light and dark pages and at phone width;
+  `examples/demo.html` shows all of that.
 - **Releases:** after a change sites should get, bump `version` in `package.json` (patch for
   fixes, minor for additions) and push to main. Then the owner makes the release on GitHub
   (Claude sessions can't push tags): **Releases** → **Draft a new release** → **Choose a tag**

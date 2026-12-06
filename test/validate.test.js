@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { promoProblems, isPromo } from "../src/index.js";
 
-const example = JSON.parse(readFileSync(new URL("../examples/promo.json", import.meta.url), "utf8"));
+const read = (name) => JSON.parse(readFileSync(new URL(`../examples/${name}`, import.meta.url), "utf8"));
+const example = read("promo.json");
 
-test("the example is valid", () => {
+test("the examples are valid", () => {
   assert.deepEqual(promoProblems(example), []);
+  assert.deepEqual(promoProblems(read("beatles.json")), []);
 });
 
 test("the smallest valid promo", () => {
@@ -25,4 +27,20 @@ test("says what's wrong", () => {
   ]);
   assert.ok(!isPromo({ ...example, tagline: "x".repeat(81) }));
   assert.ok(!isPromo({ ...example, version: 2 }));
+});
+
+test("checks the look, at the top and in seasons", () => {
+  const bad = {
+    ...example,
+    font: "comic",
+    badge: "x".repeat(19),
+    seasons: [{ from: "11-01", to: "01-01", url: "https://elsewhere.com", art: "", colors: { accent: "gold" } }],
+  };
+  assert.deepEqual(promoProblems(bad), [
+    '"badge" must be 1 to 18 characters.',
+    '"font" must be one of serif, sans, rounded, mono, poster.',
+    '"seasons[0].url" can\'t change with the season.',
+    '"seasons[0].art" must be 1 to 8 characters.',
+    '"seasons[0].colors.accent" must be a hex color like #1d4b3a.',
+  ]);
 });

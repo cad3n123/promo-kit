@@ -2,19 +2,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REQUIRED, SIZES } from "../src/index.js";
+import { REQUIRED, SIZES, FONTS, LIMITS, SEASONAL } from "../src/index.js";
 
 const schema = JSON.parse(readFileSync(new URL("../schema/promo.schema.json", import.meta.url), "utf8"));
+const p = schema.properties;
 
 test("same required fields", () => {
   assert.deepEqual(schema.required, REQUIRED);
 });
 
-test("same picture sizes", () => {
-  assert.deepEqual(schema.properties.images.propertyNames.enum, Object.keys(SIZES));
+test("same picture sizes and fonts", () => {
+  assert.deepEqual(p.images.propertyNames.enum, Object.keys(SIZES));
+  assert.deepEqual(p.font.enum, FONTS);
 });
 
 test("same lengths", () => {
-  const p = schema.properties;
-  assert.deepEqual([p.name.maxLength, p.tagline.maxLength, p.description.maxLength, p.cta.maxLength], [40, 80, 200, 24]);
+  for (const [key, max] of Object.entries(LIMITS)) assert.equal(p[key].maxLength, max, key);
+});
+
+test("seasons can change the same fields", () => {
+  const season = p.seasons.items.properties;
+  assert.deepEqual(Object.keys(season).filter((k) => !["from", "to", "weight"].includes(k)), SEASONAL);
 });

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickPromo, seededRandom, weightOf, inSeason } from "../src/index.js";
+import { pickPromo, seededRandom, weightOf, inSeason, promoFor, seasonOf } from "../src/index.js";
 
 const promo = (url, extra = {}) => ({ version: 1, name: url, url, tagline: "x", ...extra });
 const a = promo("https://a.com");
@@ -41,4 +41,24 @@ test("seededRandom repeats", () => {
   const r1 = seededRandom("2026-12-06/home");
   const r2 = seededRandom("2026-12-06/home");
   assert.equal(r1(), r2());
+});
+
+test("a season changes the words and look, and merges colors", () => {
+  const p = promo("https://d.com", {
+    tagline: "Usual",
+    art: "🎁",
+    colors: { background: "#111111", accent: "#222222" },
+    seasons: [{ from: "11-01", to: "01-01", tagline: "Holiday *prep*", badge: "Holidays", colors: { accent: "#ff0000" } }],
+  });
+  const dec = promoFor(p, new Date("2026-12-20"));
+  assert.equal(dec.tagline, "Holiday *prep*");
+  assert.equal(dec.badge, "Holidays");
+  assert.equal(dec.art, "🎁");
+  assert.deepEqual(dec.colors, { background: "#111111", accent: "#ff0000" });
+  assert.ok(!("from" in dec) && !("weight" in dec));
+  assert.equal(promoFor(p, new Date("2027-01-01")).tagline, "Holiday *prep*");
+  assert.equal(promoFor(p, new Date("2027-01-02")), p);
+  assert.equal(seasonOf(p, new Date("2026-06-01")), null);
+  assert.equal(pickPromo([p], { now: new Date("2026-12-20") }).tagline, "Holiday *prep*");
+  assert.equal(weightOf(p, new Date("2026-12-20")), 1);
 });

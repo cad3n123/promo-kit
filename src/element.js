@@ -7,6 +7,7 @@
 //   from      your site's name for the tags (default: this page's hostname)
 //   registry  a different list of sites (default: this repository's sites.json)
 //   sites     promo.json addresses to use instead, separated by spaces
+//   date      pretend it's this day (YYYY-MM-DD), to preview a season
 // It shows nothing if there's nothing to show. Everything renders in the
 // page itself (no shadow DOM), so the page's CSS can restyle the "pk-" classes.
 import { loadPromos } from "./load.js";
@@ -29,7 +30,9 @@ class PromoSlot extends HTMLElement {
     addStylesOnce();
     const sites = this.getAttribute("sites")?.split(/\s+/).filter(Boolean);
     const promos = await loadPromos({ registry: this.getAttribute("registry") ?? undefined, sites });
-    const promo = pickPromo(promos, { exclude: location.hostname });
+    const date = this.getAttribute("date");
+    const now = date ? new Date(`${date}T12:00:00Z`) : new Date();
+    const promo = pickPromo(promos, { exclude: location.hostname, now });
     if (!promo) return;
     this.innerHTML = promoHtml(promo, {
       format: this.getAttribute("format") ?? "card",
