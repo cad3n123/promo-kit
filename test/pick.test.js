@@ -64,3 +64,21 @@ test("a season changes the words and look, and merges colors", () => {
   assert.equal(pickPromo([p], { now: new Date("2026-12-20") }).tagline, "Holiday *prep*");
   assert.equal(weightOf(p, new Date("2026-12-20")), 1);
 });
+
+test("looks take turns, and a season still wins over them", () => {
+  const p = promo("https://f.com", {
+    tagline: "Usual",
+    looks: [{ tagline: "One", picture: { src: "https://f.com/1.png" } }, { tagline: "Two", picture: { src: "https://f.com/2.png" } }],
+    seasons: [{ from: "12-01", to: "12-31", tagline: "Holiday" }],
+  });
+  const june = new Date("2026-06-01");
+  assert.equal(promoFor(p, june, () => 0).tagline, "One");
+  assert.equal(promoFor(p, june, () => 0.99).picture.src, "https://f.com/2.png");
+  const dec = promoFor(p, new Date("2026-12-10"), () => 0.99);
+  assert.equal(dec.tagline, "Holiday");
+  assert.equal(dec.picture.src, "https://f.com/2.png");
+  const seen = new Set();
+  const random = seededRandom("looks");
+  for (let i = 0; i < 50; i++) seen.add(pickPromo([p], { now: june, random }).tagline);
+  assert.deepEqual([...seen].sort(), ["One", "Two"]);
+});

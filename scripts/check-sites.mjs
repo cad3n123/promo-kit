@@ -27,7 +27,8 @@ for (const site of sites) {
     if (cors !== "*") problems.push(`${site}: needs the header Access-Control-Allow-Origin: * (browsers on other sites can't read it).`);
     const promo = await res.json();
     for (const p of promoProblems(promo)) problems.push(`${site}: ${p}`);
-    const pictures = [promo.logo, ...Object.values(promo.images ?? {}).map((i) => i?.src)].filter(Boolean);
+    const looks = [promo, ...(Array.isArray(promo.looks) ? promo.looks : []), ...(Array.isArray(promo.seasons) ? promo.seasons : [])];
+    const pictures = [...new Set([promo.logo, ...looks.flatMap((l) => [l?.picture?.src, ...Object.values(l?.images ?? {}).map((i) => i?.src)])].filter(Boolean))];
     for (const src of pictures) {
       const pic = await get(src, { method: "HEAD" }).catch(() => null);
       if (!pic?.ok) problems.push(`${site}: picture ${src} doesn't load.`);

@@ -34,6 +34,13 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
   "cta": "Make your list",
   "font": "serif",
   "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
+  "looks": [
+    { "picture": { "src": "https://thewishbish.com/brand/peek-list.png", "alt": "A family wish list" } },
+    {
+      "tagline": "Claim a gift and *nobody doubles up*",
+      "picture": { "src": "https://thewishbish.com/brand/peek-claims.png", "alt": "Gifts being claimed" }
+    }
+  ],
   "seasons": [
     {
       "from": "11-01",
@@ -53,20 +60,27 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
 | `url` | required | where the ad goes (https) |
 | `tagline` | required | the headline, one line, up to 80 characters. Put `*stars*` around a few words to show them in the accent color and italics. |
 | `description` | | up to 200 characters, shown on cards |
-| `cta` | | the button, up to 24 characters (default "Take a look") |
+| `cta` | | the link's words, up to 24 characters (default "Take a look"), underlined with an arrow |
 | `font` | | the headline's look: `serif` (default), `sans`, `rounded`, `mono` or `poster` (tall capitals). All are system fonts, so nothing extra loads. |
 | `logo` | | square picture (https), shown small by the name, and as the whole `icon` |
-| `colors` | | `background`, `text` (also the thin frame, faded), `accent` (the button and starred words) as `#hex`. Keep the accent to a word or two for a site that uses its accent sparingly. |
+| `colors` | | `background`, `text` (also the thin frame, faded), `accent` (the link and starred words) as `#hex`. Keep the accent to a word or two for a site that uses its accent sparingly. |
 | `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words and colors. |
+| `picture` | | a piece of the site, `{ "src": "https://…", "alt": "…" }`, peeking in from the bottom-right corner (not on `mobile-banner` or `icon`). A screenshot crop, 320×252 for sharp phones, with the interesting part in its top-left (that's the part that shows), at a scale where its text is still readable. |
+| `looks` | | versions of the ad that take turns (see below) |
 | `weight` | | how often it's picked compared with the others (default 1, 0 pauses it) |
 | `seasons` | | times of year with their own ad (see below) |
 
 **Seasons.** Each is `{ "from": "MM-DD", "to": "MM-DD", … }` and can wrap the new year
 (`"11-01"` to `"01-01"` is November through New Year's Day, both days included). While one is
-on, any of `tagline`, `description`, `cta`, `font`, `colors` and `images` it
+on, any of `tagline`, `description`, `cta`, `font`, `colors`, `images` and `picture` it
 sets replace the usual ones (`colors` and `images` merge, so a season can change just the
 background). Its `weight` (default 1) multiplies the usual one, so `5` shows it five times as
 often during that season. The first season that matches the day is used; dates are in UTC.
+
+**Looks.** A list of versions of the ad, each setting any of the same fields as a season
+(usually a `picture` and maybe a `tagline`). Each time the ad shows, one is picked at random,
+so visitors see some variety. A season still wins over a look: during the holidays every look
+shows the holiday words, with its own picture.
 
 Fields promo-kit doesn't know are ignored, so a field that's been dropped (or one from a newer
 promo-kit) never hides a site's ad.
@@ -117,6 +131,7 @@ shows the site it's on.
 | `sites` | `promo.json` addresses to use instead of `sites.json`, separated by spaces |
 | `registry` | a different list instead of this repo's `sites.json` |
 | `date` | pretend it's this day (`2026-12-01`) to preview a season |
+| `look` | show this look (`0`, `1`, …) instead of a random one, to preview it |
 
 ### From your own code in the browser (React, Next.js, Vue, …)
 
@@ -153,7 +168,8 @@ For server and browser to agree on the pick (React hydration), pass the same see
 both: `pickPromo(promos, { exclude, random: seededRandom(todayAndPath) })`.
 
 Your own components instead of `promoHtml`: `pickPromo` returns the plain promo object with
-today's season already applied (`promoFor(promo)` does the same for one you picked yourself),
+one of its looks and today's season already applied (`promoFor(promo)` does the same for one you
+picked yourself; `pickPromo(promos, { look: 1 })` picks a particular look),
 so render its fields however you like. `emphasize(tagline)` gives escaped HTML with the starred
 words in `<em>`, `plainText(tagline)` drops the stars, and `promoLink(promo, { from, format,
 spot })` makes the tagged link.
@@ -161,13 +177,15 @@ spot })` makes the tagged link.
 ## 3. Restyle it
 
 Everything is ordinary markup in your page with `pk-` classes: the format (`pk-card`,
-`pk-banner`, …), `pk-font-serif` and the like, and inside, `pk-kicker` (`pk-logo`, `pk-name`),
-`pk-headline`, `pk-description` and `pk-cta`. The default styles go first in
+`pk-banner`, …), `pk-font-serif`, `pk-has-picture` and the like, and inside, `pk-kicker`
+(`pk-logo`, `pk-name`), `pk-headline`, `pk-description`, `pk-picture` and the link, `pk-cta`.
+The link is in the markup twice, `pk-cta-side` (beside the words, on wide banners) and
+`pk-cta-under` (under them, everywhere else); the CSS shows one. The default styles go first in
 `<head>`, so your CSS wins. Colors come from each promo's `colors` through `--pk-bg`, `--pk-fg`
 and `--pk-accent`.
 
-[`examples/demo.html`](examples/demo.html) shows every format, the usual look and the holiday
-one, on light and dark pages: run `npx serve .` here and open `/examples/demo.html`.
+[`examples/demo.html`](examples/demo.html) shows every format, each look and the holiday
+season, on light and dark pages: run `npx serve .` here and open `/examples/demo.html`.
 
 ## Seeing what works
 

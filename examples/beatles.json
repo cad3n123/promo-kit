@@ -9,6 +9,21 @@
   "logo": "https://www.beatlesleaderboard.com/icon.png",
   "font": "poster",
   "colors": { "background": "#0b0b10", "text": "#ffffff", "accent": "#fcd34d" },
+  "looks": [
+    {
+      "picture": {
+        "src": "https://www.beatlesleaderboard.com/peek-tiers.png",
+        "alt": "Beatles songs sorted into tiers from S to F"
+      }
+    },
+    {
+      "tagline": "Every Beatles song, ranked *S to F*",
+      "picture": {
+        "src": "https://www.beatlesleaderboard.com/peek-songs.png",
+        "alt": "Beatles songs with their average tiers"
+      }
+    }
+  ],
   "seasons": [
     {
       "from": "11-01",

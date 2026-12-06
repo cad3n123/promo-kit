@@ -92,6 +92,22 @@
         }
       }
     },
+    "picture": {
+      "type": "object",
+      "required": [
+        "src"
+      ],
+      "description": "A piece of the site (a screenshot crop), shown peeking in from the corner. About 320×252, the interesting part in the top-left.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "alt": {
+          "type": "string"
+        }
+      }
+    },
     "logo": {
       "type": "string",
       "pattern": "^https://\\S+$"
@@ -100,6 +116,98 @@
       "type": "number",
       "minimum": 0,
       "maximum": 100
+    },
+    "looks": {
+      "type": "array",
+      "description": "Two or more versions of the ad that take turns, each with its own words, picture or colors.",
+      "items": {
+        "type": "object",
+        "description": "One look: any of the fields a season can change. Looks take turns.",
+        "properties": {
+          "tagline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "One line. *Stars* around words show them in the accent style."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cta": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "font": {
+            "enum": [
+              "serif",
+              "sans",
+              "rounded",
+              "mono",
+              "poster"
+            ],
+            "description": "The headline's look. Default serif."
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "$ref": "#/$defs/color"
+              },
+              "text": {
+                "$ref": "#/$defs/color"
+              },
+              "accent": {
+                "$ref": "#/$defs/color"
+              }
+            }
+          },
+          "images": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "banner",
+                "mobile-banner",
+                "square",
+                "icon"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "src"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^https://\\S+$"
+                },
+                "alt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "picture": {
+            "type": "object",
+            "required": [
+              "src"
+            ],
+            "description": "A piece of the site (a screenshot crop), shown peeking in from the corner. About 320×252, the interesting part in the top-left.",
+            "properties": {
+              "src": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "alt": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     },
     "seasons": {
       "type": "array",
@@ -186,6 +294,22 @@
                 "alt": {
                   "type": "string"
                 }
+              }
+            }
+          },
+          "picture": {
+            "type": "object",
+            "required": [
+              "src"
+            ],
+            "description": "A piece of the site (a screenshot crop), shown peeking in from the corner. About 320×252, the interesting part in the top-left.",
+            "properties": {
+              "src": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "alt": {
+                "type": "string"
               }
             }
           }

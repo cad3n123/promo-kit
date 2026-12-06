@@ -45,3 +45,11 @@ test("checks the look, at the top and in seasons", () => {
 test("fields it doesn't know are ignored, so an old or newer promo.json still shows", () => {
   assert.deepEqual(promoProblems({ ...example, badge: "Old field", seasons: [{ from: "11-01", to: "01-01", badge: "Old" }] }), []);
 });
+
+test("checks pictures and looks", () => {
+  assert.deepEqual(promoProblems({ ...example, picture: { src: "http://x.com/a.png" }, looks: [{ cta: "" }, "x"] }), [
+    '"picture.src" must be an https:// address.',
+    '"looks[0].cta" must be 1 to 24 characters.',
+    '"looks[1]" must be an object.',
+  ]);
+});

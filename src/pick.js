@@ -23,21 +23,27 @@ export function weightOf(promo, now = new Date()) {
   return (promo.weight ?? 1) * (seasonOf(promo, now)?.weight ?? 1);
 }
 
-/**
- * The promo as it should look today: the season's words, colors and pictures
- * on top of the usual ones. Colors and images merge, so a season can change
- * just one of them.
- */
-export function promoFor(promo, now = new Date()) {
-  const season = seasonOf(promo, now);
-  if (!season) return promo;
-  const look = Object.fromEntries(SEASONAL.filter((key) => key in season).map((key) => [key, season[key]]));
+/** Lay a look's or season's fields over a promo. Colors and images merge, so one can change just one of them. */
+function dress(promo, over) {
+  if (!over) return promo;
+  const look = Object.fromEntries(SEASONAL.filter((key) => key in over).map((key) => [key, over[key]]));
   return {
     ...promo,
     ...look,
     colors: { ...promo.colors, ...look.colors },
     images: { ...promo.images, ...look.images },
   };
+}
+
+/**
+ * The promo as it should look this time: one of its looks (they take turns at
+ * random), then today's season on top, so holiday words win over a look's.
+ */
+export function promoFor(promo, now = new Date(), random = Math.random, look = undefined) {
+  const looks = Array.isArray(promo.looks) ? promo.looks.filter((l) => l && typeof l === "object") : [];
+  const at = Number.isInteger(look) ? look : Math.floor(random() * looks.length);
+  const chosen = looks.length ? looks[Math.min(looks.length - 1, Math.max(0, at))] : null;
+  return dress(dress(promo, chosen), seasonOf(promo, now));
 }
 
 const hostOf = (url) => {
@@ -54,8 +60,9 @@ const hostOf = (url) => {
  * @param {{ exclude?: string, now?: Date, random?: () => number }} [options]
  *   exclude: your own site (a hostname or URL), so it never advertises itself.
  *   random: pass a seeded one to get the same pick on server and browser.
+ *   look: show this one of the promo's looks (0, 1, …) instead of a random one, to preview it.
  */
-export function pickPromo(promos, { exclude = "", now = new Date(), random = Math.random } = {}) {
+export function pickPromo(promos, { exclude = "", now = new Date(), random = Math.random, look = undefined } = {}) {
   const self = hostOf(exclude.includes("://") ? exclude : `https://${exclude}`);
   const options = promos
     .filter((p) => p && hostOf(p.url) !== self)
@@ -66,9 +73,9 @@ export function pickPromo(promos, { exclude = "", now = new Date(), random = Mat
   let at = random() * total;
   for (const o of options) {
     at -= o.w;
-    if (at < 0) return promoFor(o.p, now);
+    if (at < 0) return promoFor(o.p, now, random, look);
   }
-  return promoFor(options[options.length - 1].p, now);
+  return promoFor(options[options.length - 1].p, now, random, look);
 }
 
 /** A repeatable random(), e.g. seeded with today's date and the page path. */

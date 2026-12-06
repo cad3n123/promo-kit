@@ -9,6 +9,8 @@ export type PromoLook = {
   /** The headline's look (system fonts, so it works on any site). Default "serif". */
   font?: "serif" | "sans" | "rounded" | "mono" | "poster";
   colors?: { background?: string; text?: string; accent?: string };
+  /** A piece of the site (a screenshot crop), peeking in from the corner of drawn ads. */
+  picture?: { src: string; alt?: string };
   /** Ready-made pictures. Sizes without one are drawn from the words and colors. */
   images?: Partial<Record<PromoSize, { src: string; alt?: string }>>;
 };
@@ -30,6 +32,8 @@ export type Promo = PromoLook & {
    * its fields replace the usual ones (colors and images merge), and it's
    * picked weight × season weight (default 1) as often.
    */
+  /** Versions of the ad that take turns (picked at random each time); a season still wins over them. */
+  looks?: Partial<PromoLook>[];
   seasons?: PromoSeason[];
 };
 
@@ -48,14 +52,14 @@ export declare function isPromo(promo: unknown): promo is Promo;
 
 export declare function pickPromo(
   promos: Promo[],
-  options?: { exclude?: string; now?: Date; random?: () => number },
+  options?: { exclude?: string; now?: Date; random?: () => number; look?: number },
 ): Promo | null;
 export declare function seededRandom(seed: string | number): () => number;
 export declare function weightOf(promo: Promo, now?: Date): number;
 /** The season on today (or `now`), if any. */
 export declare function seasonOf(promo: Promo, now?: Date): PromoSeason | null;
-/** The promo with today's season applied (pickPromo already does this). */
-export declare function promoFor(promo: Promo, now?: Date): Promo;
+/** The promo as shown this time: one of its looks, then today's season (pickPromo already does this). */
+export declare function promoFor(promo: Promo, now?: Date, random?: () => number, look?: number): Promo;
 export declare function inSeason(day: string, season: { from: string; to: string }): boolean;
 
 export declare const DEFAULT_REGISTRY: string;

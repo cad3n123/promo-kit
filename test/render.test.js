@@ -63,3 +63,13 @@ test("the button's arrow is drawn, not a thin text arrow", () => {
   assert.match(html, /<svg class="pk-arrow"/);
   assert.ok(!html.includes("→"));
 });
+
+test("the link is words with an arrow; the picture peeks in on the bigger sizes", () => {
+  const p = { ...promo, images: {}, picture: { src: "https://a.com/peek.png" } };
+  const banner = promoHtml(p, { format: "banner" });
+  assert.match(banner, /pk-has-picture/);
+  assert.match(banner, /<img class="pk-picture" src="https:\/\/a.com\/peek.png" alt=""/);
+  assert.match(banner, /pk-cta pk-cta-under/);
+  assert.ok(!promoHtml(p, { format: "mobile-banner" }).includes("pk-picture"));
+  assert.ok(!promoHtml(promo, { format: "card" }).includes("pk-picture"));
+});

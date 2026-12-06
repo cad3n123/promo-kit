@@ -8,6 +8,7 @@
 //   registry  a different list of sites (default: this repository's sites.json)
 //   sites     promo.json addresses to use instead, separated by spaces
 //   date      pretend it's this day (YYYY-MM-DD), to preview a season
+//   look      show this one of the promo's looks (0, 1, …) instead of a random one
 // It shows nothing if there's nothing to show. Everything renders in the
 // page itself (no shadow DOM), so the page's CSS can restyle the "pk-" classes.
 import { loadPromos } from "./load.js";
@@ -32,7 +33,8 @@ class PromoSlot extends HTMLElement {
     const promos = await loadPromos({ registry: this.getAttribute("registry") ?? undefined, sites });
     const date = this.getAttribute("date");
     const now = date ? new Date(`${date}T12:00:00Z`) : new Date();
-    const promo = pickPromo(promos, { exclude: location.hostname, now });
+    const look = this.hasAttribute("look") ? Number(this.getAttribute("look")) : undefined;
+    const promo = pickPromo(promos, { exclude: location.hostname, now, look });
     if (!promo) return;
     this.innerHTML = promoHtml(promo, {
       format: this.getAttribute("format") ?? "card",

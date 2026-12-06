@@ -14,8 +14,8 @@ export const REQUIRED = ["version", "name", "url", "tagline"];
 /** Looks for the headline (system fonts, so they work on every site). */
 export const FONTS = ["serif", "sans", "rounded", "mono", "poster"];
 
-/** What a season can change: everything that's about the words and the look. */
-export const SEASONAL = ["tagline", "description", "cta", "font", "colors", "images"];
+/** What a season or a look can change: everything about the words and the look. */
+export const SEASONAL = ["tagline", "description", "cta", "font", "colors", "images", "picture"];
 
 /** Longest allowed text for each field. */
 export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24 };
@@ -39,6 +39,11 @@ function lookProblems(p, at) {
     else for (const k of ["background", "text", "accent"]) {
       if (k in c && !isColor(c[k])) out.push(`"${at}colors.${k}" must be a hex color like #1d4b3a.`);
     }
+  }
+  if ("picture" in p) {
+    const pic = p.picture;
+    if (!pic || typeof pic !== "object" || !isHttps(pic.src)) out.push(`"${at}picture.src" must be an https:// address.`);
+    else if ("alt" in pic && typeof pic.alt !== "string") out.push(`"${at}picture.alt" must be text.`);
   }
   if ("images" in p) {
     const imgs = p.images;
@@ -67,6 +72,13 @@ export function promoProblems(p) {
   if ("logo" in p && !isHttps(p.logo)) out.push(`"logo" must be an https:// address.`);
   if ("weight" in p && !isWeight(p.weight)) out.push(`"weight" must be a number from 0 to 100.`);
   out.push(...lookProblems(p, ""));
+  if ("looks" in p) {
+    if (!Array.isArray(p.looks)) out.push(`"looks" must be a list.`);
+    else p.looks.forEach((look, i) => {
+      if (!look || typeof look !== "object") out.push(`"looks[${i}]" must be an object.`);
+      else out.push(...lookProblems(look, `looks[${i}].`));
+    });
+  }
   if ("seasons" in p) {
     if (!Array.isArray(p.seasons)) out.push(`"seasons" must be a list.`);
     else p.seasons.forEach((s, i) => {

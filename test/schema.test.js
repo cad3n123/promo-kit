@@ -24,3 +24,7 @@ test("seasons can change the same fields", () => {
   const season = p.seasons.items.properties;
   assert.deepEqual(Object.keys(season).filter((k) => !["from", "to", "weight"].includes(k)), SEASONAL);
 });
+
+test("looks can change the same fields as seasons", () => {
+  assert.deepEqual(Object.keys(p.looks.items.properties), SEASONAL);
+});
