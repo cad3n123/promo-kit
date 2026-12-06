@@ -46,14 +46,14 @@ test("seededRandom repeats", () => {
 test("a season changes the words and look, and merges colors", () => {
   const p = promo("https://d.com", {
     tagline: "Usual",
-    art: "🎁",
+    cta: "Go",
     colors: { background: "#111111", accent: "#222222" },
     seasons: [{ from: "11-01", to: "01-01", tagline: "Holiday *prep*", badge: "Holidays", colors: { accent: "#ff0000" } }],
   });
   const dec = promoFor(p, new Date("2026-12-20"));
   assert.equal(dec.tagline, "Holiday *prep*");
   assert.equal(dec.badge, "Holidays");
-  assert.equal(dec.art, "🎁");
+  assert.equal(dec.cta, "Go");
   assert.deepEqual(dec.colors, { background: "#111111", accent: "#ff0000" });
   assert.ok(!("from" in dec) && !("weight" in dec));
   assert.equal(promoFor(p, new Date("2027-01-01")).tagline, "Holiday *prep*");

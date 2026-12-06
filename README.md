@@ -29,7 +29,6 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
   "url": "https://thewishbish.com",
   "tagline": "Family wish lists, *no spoiled surprises*",
   "cta": "Make your list",
-  "art": "🎁",
   "font": "serif",
   "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
   "seasons": [
@@ -39,7 +38,6 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
       "weight": 5,
       "badge": "Holiday prep",
       "tagline": "Get ready for the holidays: *everyone's wish list* in one place",
-      "art": "🎄",
       "colors": { "background": "#8f2a26" }
     }
   ]
@@ -55,17 +53,16 @@ Serve this at any address, usually `https://yoursite.com/promo.json`
 | `description` | | up to 200 characters, shown on cards |
 | `cta` | | the button, up to 24 characters (default "Take a look") |
 | `badge` | | a small label by the name, up to 18 characters ("Holiday prep", "New") |
-| `art` | | an emoji (or two) drawn big and tilted as the ad's picture. Without it the logo is used. |
 | `font` | | the headline's look: `serif` (default), `sans`, `rounded`, `mono` or `poster` (tall capitals). All are system fonts, so nothing extra loads. |
-| `logo` | | square picture (https), shown small by the name |
+| `logo` | | square picture (https), shown small by the name, and as the whole `icon` |
 | `colors` | | `background`, `text`, `accent` (button, badge, starred words) as `#hex` |
-| `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words, colors and art. |
+| `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words and colors. |
 | `weight` | | how often it's picked compared with the others (default 1, 0 pauses it) |
 | `seasons` | | times of year with their own ad (see below) |
 
 **Seasons.** Each is `{ "from": "MM-DD", "to": "MM-DD", … }` and can wrap the new year
 (`"11-01"` to `"01-01"` is November through New Year's Day, both days included). While one is
-on, any of `tagline`, `description`, `cta`, `badge`, `art`, `font`, `colors` and `images` it
+on, any of `tagline`, `description`, `cta`, `badge`, `font`, `colors` and `images` it
 sets replace the usual ones (`colors` and `images` merge, so a season can change just the
 background). Its `weight` (default 1) multiplies the usual one, so `5` shows it five times as
 often during that season. The first season that matches the day is used; dates are in UTC.
@@ -144,7 +141,7 @@ spot })` makes the tagged link.
 ## 3. Restyle it
 
 Everything is ordinary markup in your page with `pk-` classes: the format (`pk-card`,
-`pk-banner`, …), `pk-font-serif` and the like, and inside, `pk-art`, `pk-kicker` (logo, `pk-name`,
+`pk-banner`, …), `pk-font-serif` and the like, and inside, `pk-kicker` (`pk-logo`, `pk-name`,
 `pk-badge`), `pk-headline`, `pk-description` and `pk-cta`. The default styles go first in
 `<head>`, so your CSS wins. Colors come from each promo's `colors` through `--pk-bg`, `--pk-fg`
 and `--pk-accent`.

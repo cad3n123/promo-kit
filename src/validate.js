@@ -15,10 +15,10 @@ export const REQUIRED = ["version", "name", "url", "tagline"];
 export const FONTS = ["serif", "sans", "rounded", "mono", "poster"];
 
 /** What a season can change: everything that's about the words and the look. */
-export const SEASONAL = ["tagline", "description", "cta", "badge", "art", "font", "colors", "images"];
+export const SEASONAL = ["tagline", "description", "cta", "badge", "font", "colors", "images"];
 
 /** Longest allowed text for each field. */
-export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24, badge: 18, art: 8 };
+export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24, badge: 18 };
 
 const isHttps = (v) => typeof v === "string" && /^https:\/\/[^\s]+$/.test(v);
 const isColor = (v) => typeof v === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
@@ -29,7 +29,7 @@ const isWeight = (v) => typeof v === "number" && v >= 0 && v <= 100;
 /** Problems with the fields a season can also set, at `at` ("" or "seasons[0]."). */
 function lookProblems(p, at) {
   const out = [];
-  for (const key of ["tagline", "description", "cta", "badge", "art"]) {
+  for (const key of ["tagline", "description", "cta", "badge"]) {
     if (key in p && !isText(p[key], LIMITS[key])) out.push(`"${at}${key}" must be 1 to ${LIMITS[key]} characters.`);
   }
   if ("font" in p && !FONTS.includes(p.font)) out.push(`"${at}font" must be one of ${FONTS.join(", ")}.`);

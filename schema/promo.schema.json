@@ -48,12 +48,6 @@
       "maxLength": 18,
       "description": "A small label by the name, like \"Holiday prep\"."
     },
-    "art": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 8,
-      "description": "An emoji (or two) drawn big as the ad's art."
-    },
     "font": {
       "enum": [
         "serif",
@@ -157,12 +151,6 @@
             "minLength": 1,
             "maxLength": 18,
             "description": "A small label by the name, like \"Holiday prep\"."
-          },
-          "art": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 8,
-            "description": "An emoji (or two) drawn big as the ad's art."
           },
           "font": {
             "enum": [

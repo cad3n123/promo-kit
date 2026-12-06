@@ -7,7 +7,6 @@
   "description": "Share wish lists with your family, claim gifts quietly, and nobody sees what's coming for them.",
   "cta": "Make your list",
   "logo": "https://thewishbish.com/icon-192.png",
-  "art": "🎁",
   "font": "serif",
   "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
   "seasons": [
@@ -19,7 +18,6 @@
       "tagline": "Get ready for the holidays: *everyone's wish list* in one place",
       "description": "Share lists with the family, claim gifts without spoiling them, and see who still needs something.",
       "cta": "Start your list",
-      "art": "🎄",
       "colors": { "background": "#8f2a26", "accent": "#f2c66d" }
     }
   ]

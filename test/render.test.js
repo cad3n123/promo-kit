@@ -43,14 +43,18 @@ test("*stars* become emphasis, and stay escaped", () => {
   assert.equal(emphasize("Make *your* list"), "Make <em>your</em> list");
   assert.equal(emphasize("*<b>* & co"), "<em>&lt;b&gt;</em> &amp; co");
   assert.equal(plainText("Make *your* list"), "Make your list");
-  const html = promoHtml({ ...promo, tagline: "Hi *there*", badge: "New", art: "🎁", font: "poster" }, { format: "square" });
+  const html = promoHtml({ ...promo, tagline: "Hi *there*", badge: "New", font: "poster" }, { format: "square" });
   assert.ok(html.includes("<em>there</em>"));
   assert.match(html, /pk-font-poster/);
-  assert.match(html, /🎁/);
   assert.match(html, /New/);
   assert.match(html, /aria-label="Tom &amp; &lt;Jerry&gt;: Hi there"/);
 });
 
 test("drawn ads set their own text color with a class, so a site's `a { color: inherit }` can't fade them", () => {
   assert.match(PROMO_CSS, /\.pk-drawn\{color:var\(--pk-fg\)/);
+});
+
+test("the icon is the logo, or the name's first letter without one", () => {
+  assert.match(promoHtml(promo, { format: "icon" }), /<img class="pk-mark" src="https:\/\/a.com\/logo.png"/);
+  assert.match(promoHtml({ ...promo, logo: undefined }, { format: "icon" }), /pk-initial" aria-hidden="true">T</);
 });

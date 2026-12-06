@@ -14,9 +14,10 @@ documentation; read it first.
   same (`test/schema.test.js` checks the main parts, including that `SEASONAL` lists what a season
   can change). Everything people type is escaped (`escapeHtml`, or `emphasize` for the tagline,
   which escapes first and then turns `*stars*` into `<em>`).
-- **Looks:** ads are drawn with CSS only (gradients, the art emoji, system fonts), so they
-  load nothing extra. They have to read well on light and dark pages and at phone width;
-  `examples/demo.html` shows all of that.
+- **Looks:** ads are drawn with CSS only (flat colors, a thin frame, system fonts), so they
+  load nothing extra. The owner wants them to look designed, not generated: no glows, soft
+  gradients, shines or emoji art; the type does the work. They have to read well on light and
+  dark pages and at phone width; `examples/demo.html` shows all of that.
 - **Releases:** after a change sites should get, bump `version` in `package.json` (patch for
   fixes, minor for additions) and push to main. Then the owner makes the release on GitHub
   (Claude sessions can't push tags): **Releases** → **Draft a new release** → **Choose a tag**

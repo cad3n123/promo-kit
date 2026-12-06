@@ -8,12 +8,10 @@ export type PromoLook = {
   cta?: string;
   /** A small label by the name, up to 18 characters ("Holiday prep", "New"). */
   badge?: string;
-  /** An emoji (or two) drawn big as the ad's art. Without it, the logo is. */
-  art?: string;
   /** The headline's look (system fonts, so it works on any site). Default "serif". */
   font?: "serif" | "sans" | "rounded" | "mono" | "poster";
   colors?: { background?: string; text?: string; accent?: string };
-  /** Ready-made pictures. Sizes without one are drawn from the words, colors and art. */
+  /** Ready-made pictures. Sizes without one are drawn from the words and colors. */
   images?: Partial<Record<PromoSize, { src: string; alt?: string }>>;
 };
 
