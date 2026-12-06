@@ -3,6 +3,8 @@
 Shared by the owner's websites (Wish Bish at thewishbish.com is one). The README is the
 documentation; read it first.
 
+- **Blocked? Ask** (the owner's standing rule): when a tool, website, network host or
+  permission is refused, ask for it instead of skipping the step.
 - **No dependencies and no build step.** Plain modern JavaScript (ES modules) in `src/`, with
   types in `src/types.d.ts`. Sites load `src/element.js` straight from jsDelivr and install
   the repo straight from GitHub, so what's committed is what runs. Keep `src/types.d.ts` in
