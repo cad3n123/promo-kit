@@ -57,3 +57,9 @@ test("the icon is the logo, or the name's first letter without one", () => {
   assert.match(promoHtml(promo, { format: "icon" }), /<img class="pk-mark" src="https:\/\/a.com\/logo.png"/);
   assert.match(promoHtml({ ...promo, logo: undefined }, { format: "icon" }), /pk-initial" aria-hidden="true">T</);
 });
+
+test("the button's arrow is drawn, not a thin text arrow", () => {
+  const html = promoHtml({ ...promo, images: {} }, { format: "banner" });
+  assert.match(html, /<svg class="pk-arrow"/);
+  assert.ok(!html.includes("→"));
+});

@@ -68,10 +68,13 @@ export function promoHtml(promo, { format = "card", from = "", spot = "" } = {})
     `<span class="pk-headline">${emphasize(promo.tagline)}</span>` +
     description +
     `</span>` +
-    `<span class="pk-cta"><span class="pk-cta-words">${e(promo.cta ?? "Take a look")}</span><span class="pk-arrow" aria-hidden="true">→</span></span>` +
+    `<span class="pk-cta"><span class="pk-cta-words">${e(promo.cta ?? "Take a look")}</span>${ARROW}</span>` +
     `</a>`
   );
 }
+
+/** A drawn arrow (a text "→" is too thin in most fonts), in the button's color. */
+const ARROW = `<svg class="pk-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /** Default looks. Include it once (the <promo-slot> element does), then override any of it. */
 export const PROMO_CSS = `
@@ -94,8 +97,7 @@ a.pk-drawn:focus-visible{outline:3px solid var(--pk-accent);outline-offset:2px}
 .pk-headline em{font-style:italic;color:var(--pk-accent)}
 .pk-description{margin-top:4px;font-size:13.5px;line-height:1.45;opacity:.8}
 .pk-cta{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:5px;background:var(--pk-accent);color:var(--pk-bg);font-size:13px;font-weight:700}
-.pk-arrow{display:inline-block;transition:transform .2s ease}
-a.pk-drawn:hover .pk-arrow{transform:translateX(3px)}
+.pk-arrow{display:block;flex:none;width:15px;height:15px}
 .pk-initial{font-family:ui-serif,Georgia,serif;font-size:64px;font-weight:700;font-style:italic;color:var(--pk-accent)}
 
 .pk-font-serif .pk-headline{font-family:ui-serif,Georgia,Cambria,"Times New Roman",serif}
