@@ -6,8 +6,8 @@ documentation; read it first.
 - **Blocked? Ask** (the owner's standing rule): when a tool, website, network host or
   permission is refused, ask for it instead of skipping the step.
 - **No dependencies and no build step.** Plain modern JavaScript (ES modules) in `src/`, with
-  types in `src/types.d.ts`. Sites load `src/element.js` straight from jsDelivr and install
-  the repo straight from GitHub, so what's committed is what runs. Keep `src/types.d.ts` in
+  types in `src/types.d.ts`. Sites load `src/` straight from GitHub Pages, so what's
+  committed is what runs. Keep `src/types.d.ts` in
   step with the code.
 - **Never break a site.** Loading and rendering never throw and never wait more than the
   timeout; anything wrong means no ad. Changes to `promo.json` only add optional fields;
@@ -20,11 +20,11 @@ documentation; read it first.
   load nothing extra. The owner wants them to look designed, not generated: no glows, soft
   gradients, shines or emoji art; the type does the work. They have to read well on light and
   dark pages and at phone width; `examples/demo.html` shows all of that.
-- **Releases:** after a change sites should get, bump `version` in `package.json` (patch for
-  fixes, minor for additions) and push to main. Then the owner makes the release on GitHub
-  (Claude sessions can't push tags): **Releases** → **Draft a new release** → **Choose a tag**
-  → type `vX.Y.Z` (the new version) → **Create new tag** → **Publish release**. Sites follow
-  `@1` / `semver:^1`, so they only see a version once it's tagged.
+- **`main` is live everywhere.** Sites load `src/` from GitHub Pages
+  (`https://cad3n123.github.io/promo-kit/src/…`), so a push to main reaches every site within
+  about 10 minutes, with no releases or tags. Run `npm test` and look at `examples/demo.html`
+  before pushing. Unknown `promo.json` fields are ignored (never an error), so dropping a field
+  can't hide a site's ad.
 - **Docs stay current** (the owner's standing rule): any change that alters what the README
   describes updates it in the same commit; remove what's no longer true rather than annotating
   it. Words people see on the ads (like "Take a look", "From the same maker") are plain and

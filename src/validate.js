@@ -15,10 +15,10 @@ export const REQUIRED = ["version", "name", "url", "tagline"];
 export const FONTS = ["serif", "sans", "rounded", "mono", "poster"];
 
 /** What a season can change: everything that's about the words and the look. */
-export const SEASONAL = ["tagline", "description", "cta", "badge", "font", "colors", "images"];
+export const SEASONAL = ["tagline", "description", "cta", "font", "colors", "images"];
 
 /** Longest allowed text for each field. */
-export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24, badge: 18 };
+export const LIMITS = { name: 40, tagline: 80, description: 200, cta: 24 };
 
 const isHttps = (v) => typeof v === "string" && /^https:\/\/[^\s]+$/.test(v);
 const isColor = (v) => typeof v === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
@@ -29,7 +29,7 @@ const isWeight = (v) => typeof v === "number" && v >= 0 && v <= 100;
 /** Problems with the fields a season can also set, at `at` ("" or "seasons[0]."). */
 function lookProblems(p, at) {
   const out = [];
-  for (const key of ["tagline", "description", "cta", "badge"]) {
+  for (const key of ["tagline", "description", "cta"]) {
     if (key in p && !isText(p[key], LIMITS[key])) out.push(`"${at}${key}" must be 1 to ${LIMITS[key]} characters.`);
   }
   if ("font" in p && !FONTS.includes(p.font)) out.push(`"${at}font" must be one of ${FONTS.join(", ")}.`);
@@ -74,9 +74,6 @@ export function promoProblems(p) {
       if (!s || typeof s !== "object") return out.push(`"seasons[${i}]" must be an object.`);
       if (!isDay(s.from) || !isDay(s.to)) out.push(`"seasons[${i}]" needs "from" and "to" like "11-01".`);
       if ("weight" in s && !isWeight(s.weight)) out.push(`"${at}weight" must be a number from 0 to 100.`);
-      for (const key of Object.keys(s)) {
-        if (!["from", "to", "weight", ...SEASONAL].includes(key)) out.push(`"${at}${key}" can't change with the season.`);
-      }
       out.push(...lookProblems(s, at));
     });
   }

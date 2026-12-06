@@ -58,14 +58,13 @@ export function promoHtml(promo, { format = "card", from = "", spot = "" } = {})
   const mark = kind !== "icon" ? "" : promo.logo
     ? `<img class="pk-mark" src="${e(promo.logo)}" alt="" loading="lazy">`
     : `<span class="pk-mark pk-initial" aria-hidden="true">${e([...promo.name][0])}</span>`;
-  const badge = promo.badge ? `<span class="pk-badge">${e(promo.badge)}</span>` : "";
   const description = promo.description && kind === "card" ? `<span class="pk-description">${e(promo.description)}</span>` : "";
 
   return (
     `<a class="pk pk-drawn pk-${kind} pk-font-${e(promo.font ?? "serif")}" ${attrs} aria-label="${label}"${style}>` +
     mark +
     `<span class="pk-body">` +
-    `<span class="pk-kicker">${logo}<span class="pk-name">${e(promo.name)}</span>${badge}</span>` +
+    `<span class="pk-kicker">${logo}<span class="pk-name">${e(promo.name)}</span></span>` +
     `<span class="pk-headline">${emphasize(promo.tagline)}</span>` +
     description +
     `</span>` +
@@ -91,7 +90,6 @@ a.pk-drawn:focus-visible{outline:3px solid var(--pk-accent);outline-offset:2px}
 .pk-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .pk-logo{flex:none;width:16px;height:16px;border-radius:4px;object-fit:cover}
 .pk-name{min-width:0;opacity:.75}
-.pk-badge{flex:none;padding:1px 6px;border:1px solid color-mix(in srgb,var(--pk-fg) 45%,transparent);border-radius:3px;font-size:9.5px;letter-spacing:.12em}
 .pk-headline{font-size:21px;font-weight:700;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
 .pk-headline em{font-style:italic;color:var(--pk-accent)}
 .pk-description{margin-top:4px;font-size:13.5px;line-height:1.45;opacity:.8}

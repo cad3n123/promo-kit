@@ -1,3 +1,5 @@
+import { SEASONAL } from "./validate.js";
+
 // Which promo to show: never the site you're on, weighted by each promo's
 // "weight" (default 1) times its current season's, and dressed in that
 // season's words and colors.
@@ -29,7 +31,7 @@ export function weightOf(promo, now = new Date()) {
 export function promoFor(promo, now = new Date()) {
   const season = seasonOf(promo, now);
   if (!season) return promo;
-  const { from, to, weight, ...look } = season;
+  const look = Object.fromEntries(SEASONAL.filter((key) => key in season).map((key) => [key, season[key]]));
   return {
     ...promo,
     ...look,

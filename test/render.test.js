@@ -43,10 +43,9 @@ test("*stars* become emphasis, and stay escaped", () => {
   assert.equal(emphasize("Make *your* list"), "Make <em>your</em> list");
   assert.equal(emphasize("*<b>* & co"), "<em>&lt;b&gt;</em> &amp; co");
   assert.equal(plainText("Make *your* list"), "Make your list");
-  const html = promoHtml({ ...promo, tagline: "Hi *there*", badge: "New", font: "poster" }, { format: "square" });
+  const html = promoHtml({ ...promo, tagline: "Hi *there*", font: "poster" }, { format: "square" });
   assert.ok(html.includes("<em>there</em>"));
   assert.match(html, /pk-font-poster/);
-  assert.match(html, /New/);
   assert.match(html, /aria-label="Tom &amp; &lt;Jerry&gt;: Hi there"/);
 });
 

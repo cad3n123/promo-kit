@@ -33,14 +33,15 @@ test("checks the look, at the top and in seasons", () => {
   const bad = {
     ...example,
     font: "comic",
-    badge: "x".repeat(19),
-    seasons: [{ from: "11-01", to: "01-01", url: "https://elsewhere.com", cta: "", colors: { accent: "gold" } }],
+    seasons: [{ from: "11-01", to: "01-01", cta: "", colors: { accent: "gold" } }],
   };
   assert.deepEqual(promoProblems(bad), [
-    '"badge" must be 1 to 18 characters.',
     '"font" must be one of serif, sans, rounded, mono, poster.',
-    '"seasons[0].url" can\'t change with the season.',
     '"seasons[0].cta" must be 1 to 24 characters.',
     '"seasons[0].colors.accent" must be a hex color like #1d4b3a.',
   ]);
+});
+
+test("fields it doesn't know are ignored, so an old or newer promo.json still shows", () => {
+  assert.deepEqual(promoProblems({ ...example, badge: "Old field", seasons: [{ from: "11-01", to: "01-01", badge: "Old" }] }), []);
 });

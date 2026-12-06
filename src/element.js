@@ -1,5 +1,5 @@
 // <promo-slot>: for any page, with any framework or none.
-//   <script type="module" src="https://cdn.jsdelivr.net/gh/cad3n123/promo-kit@v1/src/element.js"></script>
+//   <script type="module" src="https://cad3n123.github.io/promo-kit/src/element.js"></script>
 //   <promo-slot format="banner" spot="footer"></promo-slot>
 // Attributes (all optional):
 //   format    banner | mobile-banner | square | card (default) | text

@@ -42,12 +42,6 @@
       "minLength": 1,
       "maxLength": 24
     },
-    "badge": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 18,
-      "description": "A small label by the name, like \"Holiday prep\"."
-    },
     "font": {
       "enum": [
         "serif",
@@ -115,7 +109,6 @@
           "from",
           "to"
         ],
-        "additionalProperties": false,
         "description": "A time of year with its own look or weight. The first that matches today is used.",
         "properties": {
           "from": {
@@ -145,12 +138,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 24
-          },
-          "badge": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 18,
-            "description": "A small label by the name, like \"Holiday prep\"."
           },
           "font": {
             "enum": [

@@ -6,8 +6,6 @@ export type PromoLook = {
   description?: string;
   /** The button's words, up to 24 characters. Default "Take a look". */
   cta?: string;
-  /** A small label by the name, up to 18 characters ("Holiday prep", "New"). */
-  badge?: string;
   /** The headline's look (system fonts, so it works on any site). Default "serif". */
   font?: "serif" | "sans" | "rounded" | "mono" | "poster";
   colors?: { background?: string; text?: string; accent?: string };

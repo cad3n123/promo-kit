@@ -48,14 +48,16 @@ test("a season changes the words and look, and merges colors", () => {
     tagline: "Usual",
     cta: "Go",
     colors: { background: "#111111", accent: "#222222" },
-    seasons: [{ from: "11-01", to: "01-01", tagline: "Holiday *prep*", badge: "Holidays", colors: { accent: "#ff0000" } }],
+    seasons: [{ from: "11-01", to: "01-01", tagline: "Holiday *prep*", description: "For the holidays", colors: { accent: "#ff0000" } }],
   });
   const dec = promoFor(p, new Date("2026-12-20"));
   assert.equal(dec.tagline, "Holiday *prep*");
-  assert.equal(dec.badge, "Holidays");
+  assert.equal(dec.description, "For the holidays");
   assert.equal(dec.cta, "Go");
   assert.deepEqual(dec.colors, { background: "#111111", accent: "#ff0000" });
   assert.ok(!("from" in dec) && !("weight" in dec));
+  const sneaky = promo("https://e.com", { seasons: [{ from: "01-01", to: "12-31", url: "https://elsewhere.com" }] });
+  assert.equal(promoFor(sneaky).url, "https://e.com");
   assert.equal(promoFor(p, new Date("2027-01-01")).tagline, "Holiday *prep*");
   assert.equal(promoFor(p, new Date("2027-01-02")), p);
   assert.equal(seasonOf(p, new Date("2026-06-01")), null);
