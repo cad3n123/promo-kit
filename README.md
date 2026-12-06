@@ -59,11 +59,16 @@ Two things the file needs:
 2. **To pass the check:** `npx github:cad3n123/promo-kit validate public/promo.json` (or an
    https:// address). Add it to the site's CI so a typo can't ship.
 
-Then add its address to [`sites.json`](sites.json):
+Then add its address to [`sites.json`](sites.json), using the exact address that serves it
+(with `www.` if the site redirects there: a redirect isn't allowed to skip the CORS check):
 
 ```json
-{ "sites": ["https://thewishbish.com/promo.json", "https://yoursite.com/promo.json"] }
+{ "sites": ["https://thewishbish.com/brand/promo.json", "https://yoursite.com/promo.json"] }
 ```
+
+**Sites with a Content-Security-Policy** (The Beatles Leaderboard has one) only let their
+pages load hosts listed in `connect-src`. When you add a site, add its host there on those
+sites, along with `raw.githubusercontent.com` for this list.
 
 ## 2. Show the other sites' ads
 
