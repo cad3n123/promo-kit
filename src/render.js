@@ -83,7 +83,7 @@ export const PROMO_CSS = `
 .pk-image{border-radius:10px}
 .pk-image img{display:block;max-width:100%;height:auto}
 
-.pk-drawn{container-type:inline-size;align-items:center;gap:14px;padding:0 16px 0 18px;
+.pk-drawn{color:var(--pk-fg);text-decoration:none;container-type:inline-size;align-items:center;gap:14px;padding:0 16px 0 18px;
   background:
     radial-gradient(120% 160% at 100% 0%,color-mix(in srgb,var(--pk-accent) 30%,transparent) 0%,transparent 55%),
     radial-gradient(80% 140% at 0% 100%,color-mix(in srgb,var(--pk-fg) 12%,transparent) 0%,transparent 60%),

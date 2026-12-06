@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { promoHtml, promoLink, emphasize, plainText } from "../src/index.js";
+import { promoHtml, promoLink, emphasize, plainText, PROMO_CSS } from "../src/index.js";
 
 const promo = {
   version: 1,
@@ -49,4 +49,8 @@ test("*stars* become emphasis, and stay escaped", () => {
   assert.match(html, /🎁/);
   assert.match(html, /New/);
   assert.match(html, /aria-label="Tom &amp; &lt;Jerry&gt;: Hi there"/);
+});
+
+test("drawn ads set their own text color with a class, so a site's `a { color: inherit }` can't fade them", () => {
+  assert.match(PROMO_CSS, /\.pk-drawn\{color:var\(--pk-fg\)/);
 });

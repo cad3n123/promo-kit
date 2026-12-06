@@ -12,7 +12,7 @@
   "colors": { "background": "#0b0b10", "text": "#ffffff", "accent": "#fcd34d" },
   "seasons": [
     {
-      "from": "11-15",
+      "from": "11-01",
       "to": "01-01",
       "badge": "Holiday debate",
       "tagline": "Settle it at the holiday table: *which Beatles song is best?*",
