@@ -127,7 +127,9 @@ Every link carries `utm_source` (the site it was on), `utm_medium=promo-kit` and
 
 ## Versions
 
-Tags follow `v1.2.3`. Sites load `@1` (jsDelivr) or `#semver:^1` (npm), so they get fixes and
+To release, bump `version` in `package.json`, push to main, then on GitHub: **Releases** →
+**Draft a new release** → **Choose a tag** → type the version as `v1.2.3` → **Create new tag**
+→ **Publish release**. Sites load `@1` (jsDelivr) or `#semver:^1` (npm), so they get fixes and
 additions but never a breaking change. `promo.json` changes only ever add optional fields;
 something that would break old sites becomes `"version": 2`.
 
