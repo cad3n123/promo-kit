@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cad3n123/promo-kit/main/schema/promo.schema.json",
+  "title": "promo.json (promo-kit, version 1)",
+  "description": "What a site says about itself so your other sites can advertise it. The rules that count are in src/validate.js; this file says the same for editors.",
+  "type": "object",
+  "required": ["version", "name", "url", "tagline"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "url": { "type": "string", "pattern": "^https://\\S+$" },
+    "tagline": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "cta": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "logo": { "type": "string", "pattern": "^https://\\S+$" },
+    "weight": { "type": "number", "minimum": 0, "maximum": 100 },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "text": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" }
+      }
+    },
+    "images": {
+      "type": "object",
+      "propertyNames": { "enum": ["banner", "mobile-banner", "square", "icon"] },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["src"],
+        "properties": {
+          "src": { "type": "string", "pattern": "^https://\\S+$" },
+          "alt": { "type": "string" }
+        }
+      }
+    },
+    "seasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "#/$defs/day" },
+          "to": { "$ref": "#/$defs/day" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "day": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" }
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Every format, using examples/promo.json. Open with any static server from the
+     repository's folder (e.g. `npx serve .`) and go to /examples/demo.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>promo-kit formats</title>
+  <script type="module" src="../src/element.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #222; }
+    h2 { font-size: 14px; font-weight: 600; margin: 28px 0 8px; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>promo-kit formats</h1>
+  <h2>card (default)</h2>
+  <promo-slot sites="./promo.json" spot="demo"></promo-slot>
+  <h2>banner (728×90)</h2>
+  <promo-slot sites="./promo.json" format="banner" spot="demo"></promo-slot>
+  <h2>mobile-banner (320×50)</h2>
+  <promo-slot sites="./promo.json" format="mobile-banner" spot="demo"></promo-slot>
+  <h2>square (300×250)</h2>
+  <promo-slot sites="./promo.json" format="square" spot="demo"></promo-slot>
+  <h2>text</h2>
+  <p><promo-slot sites="./promo.json" format="text" spot="demo"></promo-slot></p>
+</body>
+</html>

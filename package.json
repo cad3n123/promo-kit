@@ -1,0 +1,20 @@
+{
+  "name": "promo-kit",
+  "version": "1.0.0",
+  "description": "Cross-promote your own websites: each site publishes a promo.json, any site (any framework, or none) shows the others.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/types.d.ts",
+  "exports": {
+    ".": { "types": "./src/types.d.ts", "default": "./src/index.js" },
+    "./element": "./src/element.js",
+    "./schema.json": "./schema/promo.schema.json"
+  },
+  "bin": { "promo-kit": "./scripts/cli.mjs" },
+  "files": ["src", "schema", "scripts/cli.mjs"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check-sites": "node scripts/check-sites.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

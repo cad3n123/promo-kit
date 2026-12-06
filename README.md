@@ -1,0 +1,140 @@
+# promo-kit
+
+Advertise your own websites on each other. Each site publishes a small `promo.json` that says
+what it is; any site, built with any framework or none, shows the others as a banner, card or
+line of text. No ad network, no tracking cookies, no dependencies.
+
+```
+site A ── /promo.json ─┐
+site B ── /promo.json ─┼── sites.json (this repo) ──> <promo-slot> or promoHtml() on every site
+site C ── /promo.json ─┘
+```
+
+- **[`sites.json`](sites.json)**: the list of every site's `promo.json`. Add a site here once
+  and all the others start showing it; nothing else needs a redeploy.
+- **[`src/`](src)**: the code. It loads the list and the promo files (never more than 2 seconds,
+  remembered for an hour), picks one that isn't the site you're on, and turns it into HTML.
+  Anything that goes wrong just means no ad, never a broken or slow page.
+
+## 1. Give a site a promo.json
+
+Serve this at any address, usually `https://yoursite.com/promo.json`
+([full example](examples/promo.json)):
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/cad3n123/promo-kit/main/schema/promo.schema.json",
+  "version": 1,
+  "name": "Wish Bish",
+  "url": "https://thewishbish.com",
+  "tagline": "Family wish lists, no spoiled surprises",
+  "description": "Share wish lists with your family, claim gifts quietly, and nobody sees what's coming for them.",
+  "cta": "Make your list",
+  "logo": "https://thewishbish.com/icon-192.png",
+  "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
+  "seasons": [{ "from": "11-01", "to": "12-24", "weight": 5 }]
+}
+```
+
+| Field | | |
+|---|---|---|
+| `version` | required | `1` |
+| `name` | required | up to 40 characters |
+| `url` | required | where the ad goes (https) |
+| `tagline` | required | one line, up to 80 characters |
+| `description` | | up to 200 characters, shown on cards |
+| `cta` | | the button, up to 24 characters (default "Take a look") |
+| `logo` | | square picture (https), shown at 40×40 |
+| `colors` | | `background`, `text`, `accent` (button) as `#hex` |
+| `images` | | ready-made pictures by size: `banner` 728×90, `mobile-banner` 320×50, `square` 300×250, `icon` 128×128, each `{ "src": "https://…", "alt": "…" }`. Sizes without one are drawn from the words and colors. |
+| `weight` | | how often it's picked compared with the others (default 1, 0 pauses it) |
+| `seasons` | | times of year it's picked more: `{ "from": "MM-DD", "to": "MM-DD", "weight": 3 }`, can wrap the new year |
+
+Two things the file needs:
+
+1. **The header `Access-Control-Allow-Origin: *`**, so browsers on your other sites may read it.
+   Static hosts: Netlify/Cloudflare Pages `_headers` file, Vercel `headers` in `vercel.json`,
+   Next.js `headers()` in `next.config`, nginx `add_header`. (Sites that only show ads from the
+   server don't need it, but `<promo-slot>` does.)
+2. **To pass the check:** `npx github:cad3n123/promo-kit validate public/promo.json` (or an
+   https:// address). Add it to the site's CI so a typo can't ship.
+
+Then add its address to [`sites.json`](sites.json):
+
+```json
+{ "sites": ["https://thewishbish.com/promo.json", "https://yoursite.com/promo.json"] }
+```
+
+## 2. Show the other sites' ads
+
+### Any page, any framework or none: `<promo-slot>`
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/cad3n123/promo-kit@1/src/element.js"></script>
+
+<promo-slot format="banner" spot="footer"></promo-slot>
+```
+
+Works in plain HTML, WordPress, PHP, React, Vue, Svelte, anything that outputs HTML. It never
+shows the site it's on.
+
+| Attribute | |
+|---|---|
+| `format` | `card` (default), `banner`, `mobile-banner`, `square`, `icon`, `text` |
+| `spot` | where it is on your page (e.g. `footer`), added to the link's tags |
+| `from` | your site's name for the tags (default: the page's hostname) |
+| `sites` | `promo.json` addresses to use instead of `sites.json`, separated by spaces |
+| `registry` | a different list instead of this repo's `sites.json` |
+
+### From the server (JavaScript: Node, Deno, Bun, edge functions)
+
+Renders the ad into the page itself: no script in the browser, nothing jumps as it loads.
+
+```sh
+npm install github:cad3n123/promo-kit#semver:^1
+```
+
+```js
+import { loadPromos, pickPromo, promoHtml, PROMO_CSS } from "promo-kit";
+
+const promos = await loadPromos();            // sites.json, cached for an hour
+const promo = pickPromo(promos, { exclude: "yoursite.com" });
+const html = promo ? promoHtml(promo, { format: "card", from: "yoursite.com", spot: "sidebar" }) : "";
+// Put PROMO_CSS in a <style> once (or write your own CSS for the "pk-" classes).
+```
+
+For server and browser to agree on the pick (React hydration), pass the same seeded random to
+both: `pickPromo(promos, { exclude, random: seededRandom(todayAndPath) })`.
+
+Your own components instead of `promoHtml`: `pickPromo` returns the plain promo object, so
+render its `name`, `tagline`, `logo`, `colors` and `images` however you like. Use
+`promoLink(promo, { from, format, spot })` for the tagged link.
+
+## 3. Restyle it
+
+Everything is ordinary markup in your page with `pk-` classes (`pk-card`, `pk-banner`,
+`pk-name`, `pk-tagline`, `pk-cta`, …), and the default styles go first in `<head>`, so your
+CSS wins. Colors come from each promo's `colors` through `--pk-bg`, `--pk-fg` and `--pk-accent`.
+
+[`examples/demo.html`](examples/demo.html) shows every format: run `npx serve .` here and open
+`/examples/demo.html`.
+
+## Seeing what works
+
+Every link carries `utm_source` (the site it was on), `utm_medium=promo-kit` and `utm_content`
+(spot and format), so each site's analytics shows where visitors came from. Links are
+`rel="nofollow"`, so search engines don't read lots of links between your own sites as spam.
+
+## Versions
+
+Tags follow `v1.2.3`. Sites load `@1` (jsDelivr) or `#semver:^1` (npm), so they get fixes and
+additions but never a breaking change. `promo.json` changes only ever add optional fields;
+something that would break old sites becomes `"version": 2`.
+
+## Checks
+
+- `npm test`: the validator, picker, loader and HTML (and that `schema/promo.schema.json`
+  agrees with [`src/validate.js`](src/validate.js), which has the real rules).
+- `npm run check-sites`: every site in `sites.json` loads, sends the CORS header, is valid,
+  and its pictures load. [The workflow](.github/workflows/check.yml) runs both on every push
+  and the site check every day, so a broken site shows up as a failed run (GitHub emails you).

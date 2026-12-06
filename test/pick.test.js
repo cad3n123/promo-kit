@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pickPromo, seededRandom, weightOf, inSeason } from "../src/index.js";
+
+const promo = (url, extra = {}) => ({ version: 1, name: url, url, tagline: "x", ...extra });
+const a = promo("https://a.com");
+const b = promo("https://www.b.com", { weight: 2 });
+const xmas = promo("https://c.com", { seasons: [{ from: "11-01", to: "12-24", weight: 5 }] });
+
+test("never picks the site you're on (www or not, hostname or URL)", () => {
+  for (let i = 0; i < 50; i++) {
+    assert.notEqual(pickPromo([a, b], { exclude: "b.com" }), b);
+    assert.notEqual(pickPromo([a, b], { exclude: "https://www.a.com/page" }), a);
+  }
+  assert.equal(pickPromo([a], { exclude: "a.com" }), null);
+  assert.equal(pickPromo([]), null);
+});
+
+test("weights and seasons", () => {
+  assert.equal(weightOf(a), 1);
+  assert.equal(weightOf(b), 2);
+  assert.equal(weightOf(xmas, new Date("2026-12-01")), 5);
+  assert.equal(weightOf(xmas, new Date("2026-06-01")), 1);
+  assert.equal(pickPromo([promo("https://p.com", { weight: 0 })]), null);
+  assert.ok(inSeason("01-02", { from: "12-15", to: "01-05" }));
+  assert.ok(!inSeason("02-01", { from: "12-15", to: "01-05" }));
+});
+
+test("random picks follow the weights", () => {
+  const random = seededRandom("test");
+  const counts = new Map();
+  for (let i = 0; i < 3000; i++) {
+    const p = pickPromo([a, b], { random });
+    counts.set(p, (counts.get(p) ?? 0) + 1);
+  }
+  const share = counts.get(b) / 3000;
+  assert.ok(share > 0.6 && share < 0.73, `b picked ${share}`);
+});
+
+test("seededRandom repeats", () => {
+  const r1 = seededRandom("2026-12-06/home");
+  const r2 = seededRandom("2026-12-06/home");
+  assert.equal(r1(), r2());
+});

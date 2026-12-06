@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cad3n123/promo-kit/main/schema/promo.schema.json",
+  "version": 1,
+  "name": "Wish Bish",
+  "url": "https://thewishbish.com",
+  "tagline": "Family wish lists, no spoiled surprises",
+  "description": "Share wish lists with your family, claim gifts quietly, and nobody sees what's coming for them.",
+  "cta": "Make your list",
+  "logo": "https://thewishbish.com/icon-192.png",
+  "colors": { "background": "#1d4b3a", "text": "#ffffff", "accent": "#f2c66d" },
+  "weight": 1,
+  "seasons": [{ "from": "11-01", "to": "12-24", "weight": 5 }]
+}

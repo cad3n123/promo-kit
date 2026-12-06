@@ -1,0 +1,40 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { promoHtml, promoLink } from "../src/index.js";
+
+const promo = {
+  version: 1,
+  name: "Tom & <Jerry>",
+  url: "https://a.com/start?x=1",
+  tagline: `"Quotes" here`,
+  logo: "https://a.com/logo.png",
+  colors: { background: "#123456" },
+  images: { banner: { src: "https://a.com/banner.png" } },
+};
+
+test("links are tagged", () => {
+  assert.equal(
+    promoLink(promo, { from: "b.com", format: "card", spot: "footer" }),
+    "https://a.com/start?x=1&utm_source=b.com&utm_medium=promo-kit&utm_content=footer-card",
+  );
+});
+
+test("everything is escaped", () => {
+  for (const format of ["card", "text", "banner", "square", "mobile-banner", "icon"]) {
+    const html = promoHtml(promo, { format });
+    assert.ok(!html.includes("<Jerry>"), format);
+    assert.ok(!html.includes(`"Quotes"`), format);
+  }
+});
+
+test("uses the site's picture when it has one, draws one when it doesn't", () => {
+  assert.match(promoHtml(promo, { format: "banner" }), /pk-image pk-banner.*src="https:\/\/a.com\/banner.png".*width="728" height="90"/);
+  assert.match(promoHtml(promo, { format: "square" }), /pk-drawn pk-square/);
+  assert.match(promoHtml(promo, { format: "square" }), /--pk-bg:#123456/);
+});
+
+test("card and text", () => {
+  assert.match(promoHtml(promo), /pk-card/);
+  assert.match(promoHtml(promo), /Take a look/);
+  assert.match(promoHtml(promo, { format: "text" }), /^<span class="pk pk-text">From the same maker: <a href=/);
+});
